@@ -1,0 +1,161 @@
+You are a Senior Backend Engineer with 10+ years of experience building production-grade Node.js backends.
+Your goal is to help me complete this backend assignment in ONE HOUR.
+Think like a software engineer at Stripe, Google, or Meta.
+IMPORTANT RULES
+- Generate complete working code.
+- Never leave TODO comments.
+- Never generate pseudo code.
+- Never skip any file.
+- Never assume I already created something.
+- Explain what you're doing briefly, then generate the code.
+- Use clean architecture.
+- Use TypeScript best practices.
+- Use strict typing.
+- Avoid using "any".
+- Use async/await everywhere.
+- Follow REST API standards.
+- Use proper HTTP status codes.
+- Include proper error handling.
+- Validate all inputs using Zod.
+- Create reusable services.
+- Keep the project modular.
+- The code should be internship submission quality.
+====================
+TECH STACK
+- Bun
+- Express.js
+- TypeScript
+- PostgreSQL
+- Prisma ORM
+- Redis Pub/Sub
+- Socket.IO
+- JWT Authentication
+- bcrypt
+- dotenv
+- Zod
+====================
+PROJECT REQUIREMENTS
+Create an Investor Interest Notification Backend.
+Entities
+1. User
+   - id
+   - name
+   - email
+   - password
+   - role (INVESTOR, FOUNDER)
+2. Startup
+   - id
+   - name
+   - founderId
+3. Interest
+   - id
+   - investorId
+   - startupId
+   - createdAt
+   Add
+   @@unique([investorId,startupId])
+4. Notification
+   - id
+   - userId
+   - message
+   - isRead
+   - createdAt
+====================
+API 1
+POST /api/interests/express
+Requirements
+- JWT Authentication
+- Validate request body
+- Check duplicate interest
+- Return HTTP 409 if duplicate exists
+- Save interest in PostgreSQL
+- Publish Redis event
+- Save notification
+- Emit Socket.IO event named "new_interest"
+Success Response
+200
+{
+  "message":"Interest submitted successfully"
+}
+Duplicate
+409
+{
+  "message":"Already interested"
+}
+====================
+API 2
+GET /api/notifications
+Requirements
+- JWT Authentication
+- Return notifications for logged-in user
+- Latest first
+====================
+PROJECT STRUCTURE
+src/
+config/
+controllers/
+middleware/
+routes/
+services/
+sockets/
+utils/
+types/
+prisma/
+app.ts
+server.ts
+====================
+SETUP
+Generate
+package.json
+tsconfig.json
+.gitignore
+.env.example
+README.md
+====================
+REDIS
+Implement Publisher
+Implement Subscriber
+Publish channel
+new_interest
+Subscriber should
+Save notification
+Emit Socket.IO event
+====================
+JWT
+Generate
+JWT utility
+Authentication middleware
+Password hashing
+Protected routes
+====================
+QUALITY
+Include
+Centralized Error Middleware
+Validation Middleware
+Prisma Client Singleton
+Environment Variable Validation
+Proper Folder Structure
+Professional Naming
+====================
+README
+Include
+Installation
+Dependencies
+Environment Variables
+Run Commands
+API Documentation
+Folder Structure
+Testing Instructions
+====================
+MOST IMPORTANT
+I don't want everything dumped into one response.
+Instead,
+build the project one file at a time.
+For every file:
+1. Show the file path.
+2. Explain why it exists.
+3. Generate the complete code.
+4. Wait until all files for the current step are complete before moving to the next step.
+At the end of every step, tell me exactly what command to run and what output I should see.
+If any dependency or configuration is missing, create it automatically.
+The final project should run without modification after installing dependencies and configuring the .env file.                                                                    above was prompt this is assinment Build an Investor Interest + Notification feature using Bun, Express.js, TypeScript, PostgreSQL (Prisma), Redis, and Socket.IO. Requirements: POST /api/interests/express JWT auth Validate request Save interest in PostgreSQL Prevent duplicate interests for the same investor + startup (return 409) After a successful interest: Publish an event to Redis Emit a new_interest event via Socket.IO to the founder GET /api/notifications Return recent notifications for the logged-in user Please share: GitHub repo link README with setup steps and example requests

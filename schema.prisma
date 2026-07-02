@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  INVESTOR
+  FOUNDER
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  password      String
+  role          Role
+  startups      Startup[]      @relation("FounderStartups")
+  interests     Interest[]     @relation("InvestorInterests")
+  notifications Notification[]
+}
+
+model Startup {
+  id        String     @id @default(uuid())
+  name      String
+  founderId String
+  founder   User       @relation("FounderStartups", fields: [founderId], references: [id])
+  interests Interest[]
+}
+
+model Interest {
+  id         String   @id @default(uuid())
+  investorId String
+  investor   User     @relation("InvestorInterests", fields: [investorId], references: [id])
+  startupId  String
+  startup    Startup  @relation("startupId", fields: [startupId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@unique([investorId, startupId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
